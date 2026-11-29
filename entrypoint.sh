@@ -12,7 +12,7 @@ normalize_url() {
 
 # One public URL is enough: the console talks to the API through the same nginx
 # port, so there is no CORS dance and no second host to configure.
-export API_BASE_URL="$(normalize_url "${API_BASE_URL:-http://localhost:8080}")"
+export API_BASE_URL="$(normalize_url "${API_BASE_URL:-http://localhost:3000}")"
 export CONSOLE_BASE_URL="$(normalize_url "${CONSOLE_BASE_URL:-$API_BASE_URL}")"
 export NUXT_PUBLIC_API_BASE_URL="${NUXT_PUBLIC_API_BASE_URL:-$API_BASE_URL}"
 export NUXT_PUBLIC_CONSOLE_BASE_URL="${NUXT_PUBLIC_CONSOLE_BASE_URL:-$CONSOLE_BASE_URL}"
@@ -32,7 +32,7 @@ fi
 export NODE_ENV=production
 export NITRO_HOST=127.0.0.1
 export NITRO_PORT="${INTERNAL_CONSOLE_PORT:-3000}"
-API_PORT="${INTERNAL_API_PORT:-8081}"
+API_PORT="${INTERNAL_API_PORT:-3001}"
 
 mkdir -p /tmp/nginx/{client_body,proxy,fastcgi,uwsgi,scgi}
 
