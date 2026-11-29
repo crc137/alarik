@@ -29,7 +29,7 @@ fi
 
 export NODE_ENV=production
 export NITRO_HOST=127.0.0.1
-export NITRO_PORT="${INTERNAL_CONSOLE_PORT:-3000}"
+export NITRO_PORT="${INTERNAL_CONSOLE_PORT:-3002}"
 API_PORT="${INTERNAL_API_PORT:-3001}"
 
 mkdir -p /tmp/nginx/{client_body,proxy,fastcgi,uwsgi,scgi}
