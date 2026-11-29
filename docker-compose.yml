@@ -11,14 +11,10 @@ services:
     ports:
       - "${ALARIK_PORT:-8080}:8080"
 
-    environment:
-      # The public URL users open in the browser, not localhost on a remote server.
-      - "API_BASE_URL=${API_BASE_URL:-http://localhost:8080}"
-      - CONSOLE_BASE_URL=${CONSOLE_BASE_URL:-}
-      - ADMIN_USERNAME=${ADMIN_USERNAME:-alarik}
-      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-alarik}
-      - "JWT=${JWT:?Set JWT in .env - generate with openssl rand -base64 48}"
-      - ALLOW_ACCOUNT_CREATION=${ALLOW_ACCOUNT_CREATION:-false}
+    # Runtime env comes only from the generated .env. An API_BASE_URL inherited
+    # from the terminal must not overwrite the workspace's public URL.
+    env_file:
+      - .env
 
     volumes:
       - alarik-storage:/app/Storage
