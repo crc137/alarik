@@ -9,7 +9,7 @@ services:
 
     # Superset workspaces get a deterministic per-workspace port from .superset/setup.sh.
     ports:
-      - "${ALARIK_PORT:-8080}:8080"
+      - "${ALARIK_PORT:-3000}:3000"
 
     # Runtime env comes only from the generated .env. An API_BASE_URL inherited
     # from the terminal must not overwrite the workspace's public URL.
@@ -20,7 +20,7 @@ services:
       - alarik-storage:/app/Storage
 
     healthcheck:
-      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/api/v1/health"]
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:3000/api/v1/health"]
       interval: 30s
       timeout: 5s
       retries: 3
