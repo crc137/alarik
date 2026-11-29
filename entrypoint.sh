@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
-# Starts API, console and nginx inside one container and forwards signals to all of them.
-
 set -uo pipefail
 
 normalize_url() {
