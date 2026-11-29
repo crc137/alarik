@@ -35,7 +35,7 @@ RUN chmod 755 /usr/local/bin/entrypoint.sh \
     && chown -R 999:999 /app/Storage /app/console \
     && chmod 755 /app
 
-EXPOSE 8080
+EXPOSE 3000
 
 # Keep the same uid as the official backend image so an existing
 # alarik-storage volume stays writable after migration.
